@@ -36,14 +36,14 @@ In this talk I will dig into my perspective on when to wrap a dependency, when t
 
 PyCon had a fantastic photographer who took some nice pictures of me. 
 
-![Me standing on a stage at PyCon UK holding a clicker](./53210634765_eac56a9d08_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53210634765/in/album-72177720311415565)")
+![Me standing on a stage at PyCon UK holding a clicker](53210634765_eac56a9d08_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53210634765/in/album-72177720311415565)")
 
-![Me standing on a stage at PyCon UK with a slide saying "The Problem" which explains that we had too many Kubernetes Python libraries in the dask-kubernetes project](./53210125211_ac003f80c9_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53210125211/in/album-72177720311415565)")
+![Me standing on a stage at PyCon UK with a slide saying "The Problem" which explains that we had too many Kubernetes Python libraries in the dask-kubernetes project](53210125211_ac003f80c9_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53210125211/in/album-72177720311415565)")
 
-![Me standing on a stage at PyCon UK with a title slide saying "When to rebuild things that already exist"](./53210434033_0bd7810217_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53210434033/in/album-72177720311415565)")
+![Me standing on a stage at PyCon UK with a title slide saying "When to rebuild things that already exist"](53210434033_0bd7810217_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53210434033/in/album-72177720311415565)")
 
-![Me standing on a stage at PyCon UK with a slide saying "Dask Kubernetes, a tool for deploying Dask clusters on Kubernetes"](./53210434013_067e30708c_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53210434013/in/album-72177720311415565)")
+![Me standing on a stage at PyCon UK with a slide saying "Dask Kubernetes, a tool for deploying Dask clusters on Kubernetes"](53210434013_067e30708c_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53210434013/in/album-72177720311415565)")
 
-![Me standing on a stage at PyCon UK showing a meme about Python versions](./53206122338_57c615b99e_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53206122338/in/album-72177720311376185)")
+![Me standing on a stage at PyCon UK showing a meme about Python versions](53206122338_57c615b99e_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53206122338/in/album-72177720311376185)")
 
-![Me standing on a stage at PyCon UK](./53206326295_6d5ee76f3b_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53206326295/in/album-72177720311376185/)")
+![Me standing on a stage at PyCon UK](53206326295_6d5ee76f3b_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53206326295/in/album-72177720311376185/)")
