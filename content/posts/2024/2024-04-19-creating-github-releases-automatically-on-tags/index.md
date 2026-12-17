@@ -24,7 +24,7 @@ Many projects use GitHub Releases as the primary mechanism for creating a new ve
 
 Other projects, like the ones I primarily work on, the tag is created first and pushed to GitHub. The tag then triggers a GitHub Action that builds source distributions and wheels for the Python package and uploads them to PyPI.
 
-![Meme of a thoughtful dinosaur asking 'what came first, the release or the tag?'](./what-came-first-the-release-or-the-tag.jpg "Sorry chicken, it was definitely the proto-chicken's slightly mutated egg")
+![Meme of a thoughtful dinosaur asking 'what came first, the release or the tag?'](what-came-first-the-release-or-the-tag.jpg "Sorry chicken, it was definitely the proto-chicken's slightly mutated egg")
 
 My preferred release process is to simply run:
 
@@ -39,7 +39,7 @@ Then have every other release action triggered via GitHub Actions. Anything more
 
 There is an excellent GitHub Action called [Release Drafter](https://github.com/release-drafter/release-drafter) which runs every time a PR is merged to main that automatically generates release notes for the next release using PR titles and updates a draft GitHub Release with it.
 
-![Screenshot of a draft release created by Release Drafter](./release-drafter-screenshot.png)
+![Screenshot of a draft release created by Release Drafter](release-drafter-screenshot.png)
 
 It can use PR labels to sort changes into categories. It also can use those labels to [infer what the next version number will be](https://github.com/release-drafter/release-drafter?tab=readme-ov-file#version-resolver) according to SemVer (this also works well with [EffVer](https://jacobtomlinson.dev/effver)).
 
