@@ -33,7 +33,7 @@ conda install -c conda-forge dask-databricks
 
 When you launch a [multi-node Databricks cluster](https://docs.databricks.com/en/compute/cluster-config-best-practices.html#cluster-mode) a _driver VM_ will be provisioned. This VM runs the Spark driver node and also handles things like executing notebook cells from [Databricks Notebooks](https://docs.databricks.com/en/notebooks/index.html). Then based on your configuration a number of _worker VMs_ will be launched which run the Spark worker processes that the Spark driver will use to distribute computations.
 
-![](./spark-cluster-overview.png "Spark Cluster Components. Source: https://spark.apache.org")
+![](spark-cluster-overview.png "Spark Cluster Components. Source: https://spark.apache.org")
 
 To get Dask running on this Databricks cluster we want the [Dask Distributed Scheduler](https://distributed.dask.org/en/stable/scheduling-state.html) to be launched on the driver VM and [Dask Workers](https://distributed.dask.org/en/stable/worker.html) to be started on the worker VMs.
 
@@ -53,7 +53,7 @@ dask databricks run
 
 Then when you create a new cluster under advanced options select "Init scripts" and enter the path to the script and select "Add".
 
-![Screenshot of the init script configuration form](./init-script.png)
+![Screenshot of the init script configuration form](init-script.png)
 
 Set any other config options you like on your cluster for Spark and your general workflow.
 
@@ -75,7 +75,7 @@ client = dask_databricks.get_client()
 
 If you inspect the client you will see that it has located the Dask cluster and also provides useful information like the URL of the [Dask Dashboard](https://docs.dask.org/en/latest/dashboard.html).
 
-![Screenshot of a Databricks Notebook creating a Dask client](./client.png)
+![Screenshot of a Databricks Notebook creating a Dask client](client.png)
 
 Now you can run any Dask code you like and it will leverage the multi-node Databricks cluster.
 
@@ -86,7 +86,7 @@ arr = da.random.random((100_000, 100_000), chunks=(10_000, 1000))
 arr.mean().compute()
 ```
 
-![Screenshot of a Databricks notebook running the above code example with the Dask dashboard open next to it showing the resulting distributed computation](./array-example.png)
+![Screenshot of a Databricks notebook running the above code example with the Dask dashboard open next to it showing the resulting distributed computation](array-example.png)
 
 ### Limitations
 
