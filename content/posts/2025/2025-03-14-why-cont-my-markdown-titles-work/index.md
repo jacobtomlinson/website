@@ -38,7 +38,7 @@ Look 👆 this title is broken. This happens to me from time to time and I could
 
 In VSCode it gets highlighted as a title. 
 
-![A screenshot showing the VSCode highlighting which highlights the line as a title](./vscode-highlight.png)
+![A screenshot showing the VSCode highlighting which highlights the line as a title](vscode-highlight.png)
 
 But ~~GitHub~~, Obsidian, Hugo, Jupyter and Sphinx all fail to render it correctly.
 
