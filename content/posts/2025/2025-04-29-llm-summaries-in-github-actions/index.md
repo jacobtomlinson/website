@@ -16,11 +16,11 @@ In [kr8s](https://github.com/kr8s-org/kr8s) I have a GitHub Actions workflow whi
 
 The script then updates the GitHub Actions config and README with the latest versions and opens an [auto generated Pull Request like this one](https://github.com/kr8s-org/kr8s/pull/592). New releases of Kubernetes happen every few months, and patch releases come out intermittently in between. I usually review and merge one of these PRs each week.
 
-![Example of the changes made by one of these PRs. Kubernetes 1.33 is being added and set as the default, 1.32 is being moved to the list of other supported versions](./example-diff.png)
+![Example of the changes made by one of these PRs. Kubernetes 1.33 is being added and set as the default, 1.32 is being moved to the list of other supported versions](example-diff.png)
 
 The logic in [the script](https://github.com/kr8s-org/kr8s/blob/main/ci/update-kubernetes.py) is quite simple. It gets the currently supported versions and replaces whatever versions are listed in the workflow YAML with them. It doesn't have any understanding of what was there before, it just updates things with the current state of the world. As a result the PR that gets generated is pretty generic. It doesn't say anything about what has changed, only that things have been updated.
 
-![Screenshot of an example pull request](./pr-screenshot.png)
+![Screenshot of an example pull request](pr-screenshot.png)
 
 I can look at the diff to know what has changed when I review it, but it would be really nice if the title was a little more specific. This got me thinking, _can I give the diff to an LLM and get it to generate a nice title for me?_
 
@@ -122,7 +122,7 @@ You can see here that we only call this step if the diff shows some changes.
 
 Getting the prompt right took some experimentation. To try things out I ran [ollama](https://ollama.com/) and [open-webui](https://github.com/open-webui/open-webui) locally and played around in the chat window with my prompt and various diffs that I generated until it was outputting something sensible.
 
-![The ollama chat window showing some experiments](./chat-experiments.png)
+![The ollama chat window showing some experiments](chat-experiments.png)
 
 I also added a small debugging step to show the title that would be generated.
 
@@ -154,7 +154,7 @@ Then finally I could update my create PR step to use this title.
 
 Then to try things out I removed Kubernetes `1.30` from the CI workflow and merged that into `main`. This way the next time the automated workflow ran it would reintroduce `1.30` and I could see what title it would generate.
 
-![Screenshot of a pull request with the title 'Upgrading Kubernetes to 1.30.10 and 1.31/1.32/1.33 support'](./llm-screenshot-pr.png)
+![Screenshot of a pull request with the title 'Upgrading Kubernetes to 1.30.10 and 1.31/1.32/1.33 support'](llm-screenshot-pr.png)
 
 ## Final thoughts
 
