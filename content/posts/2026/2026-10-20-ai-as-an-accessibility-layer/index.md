@@ -27,7 +27,7 @@ Recently both of my daughters have got really into Pokemon, which seems to be th
 
 We reached the end of one of the episodes and Sprigatito, one of the main Pokemon in the story, was captured by the enemy team. The episode finished on a cliffhanger.
 
-![Sprigatito being blown overboard on an airship at the end of Pokémon - The Pendant That Starts It All: Part Two](./pokemon.png "Sprigatito being blown overboard on an airship at the end of [Pokémon - The Pendant That Starts It All: Part Two](https://www.pokemon.com/us/animation/horizons/1/the-pendant-that-starts-it-all-part-two)")
+![Sprigatito being blown overboard on an airship at the end of Pokémon - The Pendant That Starts It All: Part Two](pokemon.png "Sprigatito being blown overboard on an airship at the end of [Pokémon - The Pendant That Starts It All: Part Two](https://www.pokemon.com/us/animation/horizons/1/the-pendant-that-starts-it-all-part-two)")
 
 She made the call at that point and said to me "I don't think I can watch any more of this. It's too intense. I think I'm going to have nightmares. Can we watch something else?".
 
@@ -45,11 +45,11 @@ So I pulled out my phone and searched for a plot summary of the episode. Somethi
 
 The Google result came back with a bullet point synopsis of the episode. I read through it and described it to her. "They go here, they do this, this happens." I could see she was interested, but it still wasn't quite what she'd imagined. So I started embellishing it a little into more of a story.
 
-![A screenshot of the Google Search "plot for Pokemon netflix episode 3 Sprigatito" followed by a bullet list summary](./plot-summary.jpg)
+![A screenshot of the Google Search "plot for Pokemon netflix episode 3 Sprigatito" followed by a bullet list summary](plot-summary.jpg)
 
 Then it struck me. The response was one of the Google AI generated answers at the top of the page, so I thought I'd prompt it like I'd prompt any other model. I added "in the form of a short bedtime story" to the end of my search.
 
-![Plot summary - Once upon a time, high up in the clouds, a brave young girl named Liko woke up with a big mission. Her beloved partner, a fluffy green grass cat named Sprigatito, had been taken by a mysterious group called the Explorers. Liko remembered her grandmother’s wise words: having a Pokémon by your side means finding your own courage.](./plot-summary-as-a-story.jpg)
+![Plot summary - Once upon a time, high up in the clouds, a brave young girl named Liko woke up with a big mission. Her beloved partner, a fluffy green grass cat named Sprigatito, had been taken by a mysterious group called the Explorers. Liko remembered her grandmother’s wise words: having a Pokémon by your side means finding your own courage.](plot-summary-as-a-story.jpg)
 
 What it generated was about four paragraphs that covered the full plot outline of the episode, but in a way that felt a lot more natural to read to her. So I read the story out from my phone, and she really enjoyed it. I could see the relief on her face as I read it. It was like any other bedtime story and it closed that story loop for her.
 
