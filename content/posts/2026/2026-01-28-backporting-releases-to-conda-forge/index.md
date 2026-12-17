@@ -128,8 +128,8 @@ Then open a pull request and be sure to target the `2025.9.1` branch (or whateve
 
 Then you need to comment on the PR with the phrase `@conda-forge-admin, please rerender` which will cause the Conda Forge Bots to update any tooling in the PR to the latest version required for Conda Forge automated publishing.
 
-![Screenshot of the Pull Request](./pr-screenshot.png "https://github.com/conda-forge/dask-feedstock/pull/312")
+![Screenshot of the Pull Request](pr-screenshot.png "https://github.com/conda-forge/dask-feedstock/pull/312")
 
 Once the rerender is complete and the CI has passed you can merge the PR. This will trigger the release and once the CI works it's way through you will see the package on Anaconda.
 
-![Screenshot of the Dask Conda Forge package on Anaconda showing the 2025.9.2 release](./dask-conda-forge-anaconda.png "https://anaconda.org/channels/conda-forge/packages/dask/overvSiew")
+![Screenshot of the Dask Conda Forge package on Anaconda showing the 2025.9.2 release](dask-conda-forge-anaconda.png "https://anaconda.org/channels/conda-forge/packages/dask/overvSiew")
