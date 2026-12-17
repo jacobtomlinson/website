@@ -20,7 +20,7 @@ I am fortunate to have a job where I am paid to work mostly on open source proje
 
 With that in mind I found it fun to look at my own graph from 2023 and dig into my "streak" as well as my work/life balance.
 
-![My GitHub commit graph 2023](./2023-my-commit-graph.png "My 2023 GitHub Contribution Graph")
+![My GitHub commit graph 2023](2023-my-commit-graph.png "My 2023 GitHub Contribution Graph")
 
 Looking at this graph I can see my longest streak was 14 days in April, which was around the time I was getting [kr8s](https://github.com/kr8s-org/kr8s) off the ground. But actually after looking more closely at this graph **I feel like I was only 5 days away from having a perfect streak**. Let me explain.
 
@@ -30,7 +30,7 @@ That leaves me me with 39 weekdays that I didn't contribute anything on GitHub. 
 
 I'm also very proud of the solid weeks off that you can see spaced throughout the year. I feel like they show a good work/life balance and represent quality time spent with my family. My eldest daughter started school this year, so we are now more limited in what times we can travel as a family as we can only go away at expensive school holiday times. So during 2023 we made the most of getting away and we had a few awesome trips to France and Spain.
 
-![My contribution graph showing a week off in May](./2023-week-off-in-may.png "I took a week off in May")
+![My contribution graph showing a week off in May](2023-week-off-in-may.png "I took a week off in May")
 
 I get 25 days paid time off, and let's assume I didn't choose to spend any of those days working on hobby code either. Subtracting those days leaves 5 days unaccounted for.
 
