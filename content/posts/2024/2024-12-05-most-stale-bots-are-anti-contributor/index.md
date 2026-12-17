@@ -17,7 +17,7 @@ Here's how a common stale bot interaction goes; You've found a problem and you o
 
 In the meantime you've either worked around the bug or pivoted entirely to avoid it. As a user this experience sucks.
 
-![](./kubernetes-stalebot.png "An issue from Kubernetes that was closed without human involvement ([kubernetes/kubernetes#8268](https://github.com/kubernetes/kubernetes/issues/8268))")
+![](kubernetes-stalebot.png "An issue from Kubernetes that was closed without human involvement ([kubernetes/kubernetes#8268](https://github.com/kubernetes/kubernetes/issues/8268))")
 
 This can be even more painful for a contributor when a stale bot closes a Pull Request. The amount of effort that goes into making a PR can be substantial, and to have it closed out by a bot because nobody has looked at it can be very frustrating. It's likely that person will never try and contribute to your project again.
 
@@ -27,7 +27,7 @@ As a maintainer of various open source projects I can tell you that it's very te
 
 When you do have some time for triaging you typically start with the most recent things because you're more likely to get engagement back from the person who opened the issue. You would be amazed how many people open an issue to report a bug but never come back again. Often issues don't immediately have all the information that a maintainer needs to resolve it. It's common to ask follow up questions only to be ghosted by the person who opened the issue, even if you reply within a few hours. The longer you leave it before asking a follow up question the more likely you are to be ghosted.
 
-![](./kr8s-ghosted-issue.png "I tend to politely close issues if I get ghosted for a couple of weeks ([kr8s-org/kr8s#406](https://github.com/kr8s-org/kr8s/issues/406))")
+![](kr8s-ghosted-issue.png "I tend to politely close issues if I get ghosted for a couple of weeks ([kr8s-org/kr8s#406](https://github.com/kr8s-org/kr8s/issues/406))")
 
 This means that the issues that don't get triaged immediately are unlikely to get triaged at all. They slip through the cracks and just get older and older. As a maintainer it's tricky to triage an issue that was created six months ago and figure out if it's still relevant. The person who opened it is unlikely to respond and if there isn't enough information to know what needs fixing then the only option is to close it. These are the cases where a stale bot can be appealing.
 
