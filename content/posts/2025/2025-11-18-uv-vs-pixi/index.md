@@ -29,7 +29,7 @@ These tools work by downloading Python packages from [PyPI](https://pypi.org/), 
 
 So what was wrong with `easy_install`? The short answer is it didn't have a dependency solver. When you download a Python package it may depend on other packages, and these dependencies may have constraints. For example the latest release of the package `foo` may need `bar>=3`, so when `pip` downloads `foo` it needs to be sure to also download a version of `bar` that is `v3` or higher. The `easy_install` tool just didn't support this. You may have another dependency in your project that also depends on `bar` but has different constraints. As your project gets more complicated you may have more dependencies, and in turn those dependencies may have their own. 
 
-!["A graph of the dependency tree for the kr8s project"](./kr8s-pydeps.svg "The dependency tree for [kr8s](https://kr8s.org), created by [pydeps](https://github.com/thebjorn/pydeps) <br />`pydeps kr8s --max-module-depth=1 --rankdir BT --reverse`")
+!["A graph of the dependency tree for the kr8s project"](kr8s-pydeps.svg "The dependency tree for [kr8s](https://kr8s.org), created by [pydeps](https://github.com/thebjorn/pydeps) <br />`pydeps kr8s --max-module-depth=1 --rankdir BT --reverse`")
 
 As you can see in this diagram[^1] of the dependency tree for [kr8s](https://kr8s.org) there is a complex interdependency between `kr8s`, `httpx`, `httpx_ws`, `anyio` and `sniffio` each with specific requirements around which versions are needed. And this is a relatively simple dependency graph. Solving the optimal version of every package you need is an [NP-hard](https://research.swtch.com/version-sat) problem, and it's a core goal of every package manager from `pip` onwards.
 
