@@ -53,4 +53,4 @@ Additional resources to learn more about the topics in this section.
 
 PyCon had a fantastic photographer who took some nice pictures of me. 
 
-![Me running a workshop](./53208183015_9f56af470c_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53208183015/in/album-72177720311395640)")
+![Me running a workshop](53208183015_9f56af470c_k.jpg "[Picture by Mark Hawkins for PyCon UK.](https://www.flickr.com/photos/184390836@N04/53208183015/in/album-72177720311395640)")
