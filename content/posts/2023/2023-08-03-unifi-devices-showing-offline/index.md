@@ -16,7 +16,7 @@ Since upgrading to a [UniFi Dream Machine (UDM) Pro](https://eu.store.ui.com/eu/
 
 I found [this forum post](https://community.ui.com/questions/Unifi-devices-show-offline-in-console-but-are-actually-online/a5611da8-fad2-4461-90fd-824ecbd2d5cd#:~:text=%22Offline%22%20in%20the%20controller%20means,to%20the%20right%20Controller%20address.) with folks running into the same problem but the thread is locked so I can't comment with my own solution, hence this blog post.
 
-![Screenshot of UniFi control panel showing some devices as offline](./offline-devices.png "A screenshot from the forum thread showing the same problem I was seeing")
+![Screenshot of UniFi control panel showing some devices as offline](offline-devices.png "A screenshot from the forum thread showing the same problem I was seeing")
 
 I tried factory resetting the devices and also manually SSHing into them and running `set-inform https://<UDM PRO IP>:8080/inform` as suggested in the post and it would work for a little while and then the devices would show as offline again.
 
