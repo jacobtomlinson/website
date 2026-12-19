@@ -8,9 +8,12 @@
     var q = new URLSearchParams(location.search).get("theme");
     var stored = null;
     try { stored = localStorage.getItem("jt-theme"); } catch (e) {}
+    var valid = function (v) { return v === "light" || v === "dark" || v === "system"; };
+    var mode = valid(q) ? q : valid(stored) ? stored : "system";
     var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var theme = q || stored || (prefersDark ? "dark" : "light");
-    document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    var theme = mode === "system" ? (prefersDark ? "dark" : "light") : mode;
+    document.documentElement.dataset.themeMode = mode;
+    document.documentElement.dataset.theme = theme;
   })();
 </script>
 {{- end }}

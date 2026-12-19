@@ -18,8 +18,10 @@
     var hotPalette = [];
     var clockOffset = (Math.random() * 255) | 0;
 
+    var mode = document.documentElement.dataset.themeMode || 'system';
     var theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     var dark = theme === 'dark';
+    var schemeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
     var AMBIENT_BASE = 34;
     var AMBIENT_BOOST = 420;
@@ -306,24 +308,45 @@
       build();
     }
 
+    function resolveTheme(m) {
+      if (m === 'system') return schemeMq ? (schemeMq.matches ? 'dark' : 'light') : 'light';
+      return m === 'dark' ? 'dark' : 'light';
+    }
+
     var toggle = document.getElementById('theme-toggle');
     var themeMeta = document.getElementById('theme-color-meta');
+    var MODE_LABELS = { system: 'System', light: 'Light', dark: 'Dark' };
+    function nextMode(m) { return m === 'system' ? 'light' : m === 'light' ? 'dark' : 'system'; }
+
     function syncThemeUI() {
       var isDark = document.documentElement.dataset.theme === 'dark';
       if (toggle) {
-        toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-        toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        var nm = nextMode(mode);
+        toggle.setAttribute('aria-label', 'Theme: ' + MODE_LABELS[mode] + '. Switch to ' + MODE_LABELS[nm].toLowerCase() + ' mode.');
+        toggle.setAttribute('title', 'Theme: ' + MODE_LABELS[mode]);
       }
       if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0C1A1F' : '#F6FAF8');
     }
 
+    function setMode(m) {
+      mode = m === 'light' || m === 'dark' || m === 'system' ? m : 'system';
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.dataset.theme = resolveTheme(mode);
+      try { localStorage.setItem('jt-theme', mode); } catch (e) {}
+      syncThemeUI();
+      applyTheme();
+    }
+
+    function onSchemeChange() {
+      if (mode !== 'system') return;
+      document.documentElement.dataset.theme = resolveTheme('system');
+      syncThemeUI();
+      applyTheme();
+    }
+
     if (toggle) {
       toggle.addEventListener('click', function () {
-        var isDark = document.documentElement.dataset.theme !== 'dark';
-        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-        try { localStorage.setItem('jt-theme', isDark ? 'dark' : 'light'); } catch (e) {}
-        syncThemeUI();
-        applyTheme();
+        setMode(nextMode(mode));
       });
     }
 
@@ -338,6 +361,10 @@
       if (mq) {
         if (mq.addEventListener) mq.addEventListener('change', applyMotionPreference);
         else if (mq.addListener) mq.addListener(applyMotionPreference);
+      }
+      if (schemeMq) {
+        if (schemeMq.addEventListener) schemeMq.addEventListener('change', onSchemeChange);
+        else if (schemeMq.addListener) schemeMq.addListener(onSchemeChange);
       }
 
       startLoop();
