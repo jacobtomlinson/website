@@ -23,8 +23,8 @@
 
     var AMBIENT_BASE = 34;
     var AMBIENT_BOOST = 420;
-    var RING_RATE = 250;
-    var HOT_MS = 850;
+    var RING_RATE = 170;
+    var HOT_MS = 600;
     var ambientAcc = 0;
     var ringAcc = 0;
     var sweepAcc = 0;
@@ -56,7 +56,7 @@
       hotPalette = makePalette(dark ? [166, 231, 221] : [61, 164, 164]);
     }
 
-    function hotAlpha() { return dark ? 0.17 : 0.12; }
+    function hotAlpha() { return dark ? 0.13 : 0.085; }
 
     function computeAlpha(x, y) {
       var mobile = W < 700;
@@ -184,7 +184,7 @@
       cy = Math.max(0, Math.min(H, cy));
       for (var n = 0; n < count; n++) {
         var ang = Math.random() * Math.PI * 2;
-        var rad = 30 + Math.random() * 76;
+        var rad = 16 + Math.random() * 32;
         var x = cx + Math.cos(ang) * rad;
         var y = cy + Math.sin(ang) * rad;
         if (x < 0 || x >= W || y < 0 || y >= H) continue;
