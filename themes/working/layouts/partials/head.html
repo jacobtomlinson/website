@@ -1,11 +1,26 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{{- if .IsHome }}
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#F6FAF8" id="theme-color-meta" />
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get("theme");
+    var stored = null;
+    try { stored = localStorage.getItem("jt-theme"); } catch (e) {}
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var theme = q || stored || (prefersDark ? "dark" : "light");
+    document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+  })();
+</script>
+{{- end }}
 
 <title>{{ if .Page.Title }}{{if ne .Page.Title .Site.Title}}{{ .Page.Title }} - {{ end }}{{ end }}{{ .Site.Title }}
 </title>
 <meta name="description"
   content="{{ with .Description }}{{ . }}{{ else }}{{if .IsPage}}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}" />
 
+{{- if not .IsHome }}
 <!-- Fonts and CSS Reset -->
 <link rel="stylesheet"
   href="https://fonts.googleapis.com/css?family=Roboto+Mono|Roboto+Slab:300,400,600,700|Open+Sans:300,400,600,700"
@@ -20,11 +35,14 @@
 <noscript>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" />
 </noscript>
+{{- end }}
 
+{{- if not .IsHome }}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/solid.min.css" as="style" />
 <noscript>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/solid.min.css" />
 </noscript>
+{{- end }}
 
 {{ with resources.Match "css/**.css" | resources.Concat "css/styles.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ .Permalink }}" as="style" />
@@ -39,7 +57,9 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="msapplication-TileColor" content="#00aba9">
+{{- if not .IsHome }}
 <meta name="theme-color" content="#ffffff">
+{{- end }}
 
 
 {{ if isset .Params "canonical" }}
