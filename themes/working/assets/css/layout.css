@@ -65,13 +65,6 @@ hr {
   box-sizing: border-box;
 }
 
-@media only screen and (max-width: 600px) {
-  .header {
-    padding-bottom: 3rem;
-  }
-
-}
-
 .header a {
   margin-left: 1rem;
   margin-right: 1rem;
@@ -354,10 +347,59 @@ select:focus-visible {
   }
 }
 
-@media only screen and (max-width: 600px) {
+/* Header stacks below the width where brand, nav and toggle fit on one line */
+@media only screen and (max-width: 767px) {
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 0.4rem;
+    padding: 0.75rem 1rem 0.9rem;
+    text-align: left;
+  }
+
+  .header .left {
+    float: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .header .avatar {
+    margin-right: 0;
+  }
+
+  .header .right {
+    float: none;
+    display: contents;
+  }
+
+  .header .right nav {
+    order: 2;
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .header a {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
   .header .theme-toggle {
+    order: 1;
     width: 44px;
     height: 44px;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .spine {
+    display: none;
   }
 
   .footer {

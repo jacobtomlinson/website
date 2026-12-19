@@ -430,6 +430,10 @@ body .social:link, body .social:visited, body .social:active { color: var(--ink)
       .social svg { width: 17px; height: 17px; }
     }
 
+    @media (max-width: 600px) {
+      .spine { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .entry::after, .entry::before, .entry-title,
       .social, .social::after, .theme-toggle { transition: none; }

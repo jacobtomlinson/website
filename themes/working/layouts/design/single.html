@@ -547,8 +547,9 @@
     <ul>
       <li><strong>Night Field is one palette with two settings.</strong> Each token has a light and a
         dark value chosen together. Light is paper and ink; dark is the same sheet under a night sky.</li>
-      <li><strong>Teal carries structure; amber punctuates.</strong> Teal draws the spine, shelf rules,
-        borders and link underlines. Amber appears once per page as the square on the shelf rule.</li>
+      <li><strong>Teal carries structure; amber punctuates.</strong> Teal draws the spine on larger
+        screens, shelf rules, borders and link underlines. Amber appears once per page as the
+        square on the shelf rule.</li>
       <li><strong>Slab for the record, sans for the reading, mono for the machine.</strong> Roboto Slab
         names things, Open Sans carries prose, Roboto Mono marks code and data.</li>
       <li><strong>Motion lives at the edges.</strong> Only the home page moves. The glyph field sits
@@ -783,9 +784,12 @@
   <section class="ds-section" id="layout">
     <h2>Layout</h2>
     <p>
-      Every page sits in an 800px reading column, inset 1.5rem from the viewport. A teal spine runs
-      down the left edge of the page, and a shelf rule with the amber tab separates the header from
-      the body. The home page is the exception: a full-bleed sheet with a wide masthead and the index.
+      Every page sits in an 800px reading column, inset 1.5rem from the viewport. On larger screens
+      a teal spine runs down the left edge of the page, and a shelf rule with the amber tab
+      separates the header from the body. On phones the spine is removed and the header stacks:
+      the avatar and name share a row with the theme control, then the nav links take a full row
+      of their own. The home page is the exception: a full-bleed sheet with a wide masthead and
+      the index.
     </p>
 
     <div class="wireframes">
@@ -806,8 +810,8 @@
           <div class="wire-line w-70"></div>
         </div>
         <figcaption class="wire-caption">
-          <strong>Article page.</strong> Spine at the viewport edge, header, title, metadata, shelf
-          rule, then the body column.
+          <strong>Article page.</strong> On desktop: spine at the viewport edge, header, title,
+          metadata, shelf rule, then the body column.
         </figcaption>
       </figure>
       <figure class="wire">
@@ -834,8 +838,10 @@
     <ul>
       <li><strong>960px.</strong> The home sheet becomes one column and the spine narrows from 9px to
         5px. The masthead drops to a single display size.</li>
-      <li><strong>600px.</strong> Article body copy drops from 21px to 18px; the header gains
-        breathing room and its theme control becomes a 44px target.</li>
+      <li><strong>768px.</strong> The header stacks: avatar and name with the theme control on one
+        row, then the nav links across a second row. It stays stacked at narrower widths.</li>
+      <li><strong>600px.</strong> The spine is removed. Article body copy drops from 21px to 18px,
+        and the theme control becomes a 44px target.</li>
       <li><strong>Always.</strong> Content stays in an 800px column with 1.5rem padding, and line
         length stays under 80 characters at 21px.</li>
     </ul>
