@@ -56,7 +56,7 @@
       hotPalette = makePalette(dark ? [166, 231, 221] : [61, 164, 164]);
     }
 
-    function hotAlpha() { return dark ? 0.24 : 0.17; }
+    function hotAlpha() { return dark ? 0.17 : 0.12; }
 
     function computeAlpha(x, y) {
       var mobile = W < 700;
@@ -184,7 +184,7 @@
       cy = Math.max(0, Math.min(H, cy));
       for (var n = 0; n < count; n++) {
         var ang = Math.random() * Math.PI * 2;
-        var rad = 46 + Math.random() * 128;
+        var rad = 30 + Math.random() * 76;
         var x = cx + Math.cos(ang) * rad;
         var y = cy + Math.sin(ang) * rad;
         if (x < 0 || x >= W || y < 0 || y >= H) continue;
