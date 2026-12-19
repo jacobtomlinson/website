@@ -443,11 +443,7 @@ body .social:link, body .social:visited, body .social:active { color: var(--ink)
     <header class="running-head">
       <span>jacobtomlinson.dev</span>
       <span class="head-meta">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: System. Switch to light mode">
-          <svg class="icon-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        </button>
+        {{ partial "theme-toggle.html" . }}
       </span>
     </header>
 

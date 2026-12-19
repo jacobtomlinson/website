@@ -3,6 +3,9 @@
 {{- partial "head.html" . -}}
 
 <body>
+    {{- if not .IsHome }}
+    <span class="spine" aria-hidden="true"></span>
+    {{- end }}
     {{- block "header" . }}
     {{- partial "header.html" . -}}
     {{- end }}

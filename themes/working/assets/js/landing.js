@@ -1,4 +1,61 @@
 (function () {
+  // Theme controller: runs on every page so the header toggle works site-wide.
+  (function () {
+    var root = document.documentElement;
+    var schemeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var toggle = document.getElementById('theme-toggle');
+    var themeMeta = document.getElementById('theme-color-meta');
+    var MODE_LABELS = { system: 'System', light: 'Light', dark: 'Dark' };
+    var mode = root.dataset.themeMode || 'system';
+
+    function resolveTheme(m) {
+      if (m === 'system') return schemeMq ? (schemeMq.matches ? 'dark' : 'light') : 'light';
+      return m === 'dark' ? 'dark' : 'light';
+    }
+
+    function nextMode(m) { return m === 'system' ? 'light' : m === 'light' ? 'dark' : 'system'; }
+
+    function syncThemeUI() {
+      var isDark = root.dataset.theme === 'dark';
+      if (toggle) {
+        var nm = nextMode(mode);
+        toggle.setAttribute('aria-label', 'Theme: ' + MODE_LABELS[mode] + '. Switch to ' + MODE_LABELS[nm].toLowerCase() + ' mode.');
+        toggle.setAttribute('title', 'Theme: ' + MODE_LABELS[mode]);
+      }
+      if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0C1A1F' : '#F6FAF8');
+    }
+
+    function notify() {
+      try { root.dispatchEvent(new CustomEvent('jt-theme-change')); } catch (e) {}
+    }
+
+    function setMode(m) {
+      mode = m === 'light' || m === 'dark' || m === 'system' ? m : 'system';
+      root.dataset.themeMode = mode;
+      root.dataset.theme = resolveTheme(mode);
+      try { localStorage.setItem('jt-theme', mode); } catch (e) {}
+      syncThemeUI();
+      notify();
+    }
+
+    function onSchemeChange() {
+      if (mode !== 'system') return;
+      root.dataset.theme = resolveTheme('system');
+      syncThemeUI();
+      notify();
+    }
+
+    if (toggle) {
+      toggle.addEventListener('click', function () { setMode(nextMode(mode)); });
+    }
+    if (schemeMq) {
+      if (schemeMq.addEventListener) schemeMq.addEventListener('change', onSchemeChange);
+      else if (schemeMq.addListener) schemeMq.addListener(onSchemeChange);
+    }
+    syncThemeUI();
+  })();
+
+  // Ambient canvas field: home page only.
   (function () {
     var canvas = document.getElementById('binary-field');
     if (!canvas) return;
@@ -18,10 +75,8 @@
     var hotPalette = [];
     var clockOffset = (Math.random() * 255) | 0;
 
-    var mode = document.documentElement.dataset.themeMode || 'system';
     var theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     var dark = theme === 'dark';
-    var schemeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
     var AMBIENT_BASE = 34;
     var AMBIENT_BOOST = 420;
@@ -308,52 +363,11 @@
       build();
     }
 
-    function resolveTheme(m) {
-      if (m === 'system') return schemeMq ? (schemeMq.matches ? 'dark' : 'light') : 'light';
-      return m === 'dark' ? 'dark' : 'light';
-    }
-
-    var toggle = document.getElementById('theme-toggle');
-    var themeMeta = document.getElementById('theme-color-meta');
-    var MODE_LABELS = { system: 'System', light: 'Light', dark: 'Dark' };
-    function nextMode(m) { return m === 'system' ? 'light' : m === 'light' ? 'dark' : 'system'; }
-
-    function syncThemeUI() {
-      var isDark = document.documentElement.dataset.theme === 'dark';
-      if (toggle) {
-        var nm = nextMode(mode);
-        toggle.setAttribute('aria-label', 'Theme: ' + MODE_LABELS[mode] + '. Switch to ' + MODE_LABELS[nm].toLowerCase() + ' mode.');
-        toggle.setAttribute('title', 'Theme: ' + MODE_LABELS[mode]);
-      }
-      if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0C1A1F' : '#F6FAF8');
-    }
-
-    function setMode(m) {
-      mode = m === 'light' || m === 'dark' || m === 'system' ? m : 'system';
-      document.documentElement.dataset.themeMode = mode;
-      document.documentElement.dataset.theme = resolveTheme(mode);
-      try { localStorage.setItem('jt-theme', mode); } catch (e) {}
-      syncThemeUI();
-      applyTheme();
-    }
-
-    function onSchemeChange() {
-      if (mode !== 'system') return;
-      document.documentElement.dataset.theme = resolveTheme('system');
-      syncThemeUI();
-      applyTheme();
-    }
-
-    if (toggle) {
-      toggle.addEventListener('click', function () {
-        setMode(nextMode(mode));
-      });
-    }
+    window.addEventListener('jt-theme-change', applyTheme);
 
     function init() {
       buildPalettes();
       build();
-      syncThemeUI();
 
       window.addEventListener('pointermove', onPointerMove, { passive: true });
       window.addEventListener('resize', scheduleResize, { passive: true });
@@ -361,10 +375,6 @@
       if (mq) {
         if (mq.addEventListener) mq.addEventListener('change', applyMotionPreference);
         else if (mq.addListener) mq.addListener(applyMotionPreference);
-      }
-      if (schemeMq) {
-        if (schemeMq.addEventListener) schemeMq.addEventListener('change', onSchemeChange);
-        else if (schemeMq.addListener) schemeMq.addListener(onSchemeChange);
       }
 
       startLoop();

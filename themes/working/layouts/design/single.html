@@ -1,0 +1,1002 @@
+{{ define "main" }}
+<style>
+  .ds { padding-bottom: 2rem; }
+  .ds-meta {
+    font-family: "Roboto Mono", monospace;
+    font-size: 13px;
+    color: var(--muted);
+    margin: -0.8rem 0 0;
+  }
+  .ds-lead {
+    font-size: 23px;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 1.8rem 0 1rem;
+    max-width: 700px;
+  }
+  .ds > p,
+  .ds-section > p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0 0 1.1rem;
+  }
+  .ds > p.ds-lead {
+    font-size: 23px;
+    line-height: 1.45;
+    margin: 1.8rem 0 1rem;
+  }
+  .ds h2 {
+    font-size: 31.5px;
+    line-height: 1.15;
+    margin: 3rem 0 0.8rem;
+  }
+  .ds h3 {
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 2rem 0 0.5rem;
+  }
+  .ds ul {
+    margin: 0 0 1.2rem;
+  }
+  .ds li {
+    margin-bottom: 0.6rem;
+  }
+  .ds-section > ul {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  /* Palette swatches */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px 16px;
+    margin: 1.2rem 0 1.4rem;
+  }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .chip {
+    display: block;
+    height: 80px;
+    border: 1px solid var(--wash);
+  }
+  .swatch-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .swatch-hex {
+    font-family: "Roboto Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Semantic token ledger */
+  .tokens {
+    margin: 1rem 0 1.4rem;
+    border-top: 1px solid var(--wash);
+  }
+  .token {
+    display: grid;
+    grid-template-columns: minmax(120px, 1.25fr) 116px 116px minmax(0, 1.6fr);
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--wash);
+  }
+  .token-head {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .token-name {
+    font-family: "Roboto Mono", monospace;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .token-val {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "Roboto Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .mini {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    border: 1px solid var(--wash);
+    flex: none;
+  }
+  .token-use {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  .ds-section > p.ds-note {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+
+  /* Type roles */
+  .type-roles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 1.2rem 0 1.6rem;
+  }
+  .type-role {
+    border-top: 2px solid var(--wash);
+    padding-top: 14px;
+    min-width: 0;
+  }
+  .role-aa {
+    display: block;
+    font-size: 46px;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .role-display { font-family: "Roboto Slab", serif; font-weight: 600; }
+  .role-body { font-family: "Open Sans", sans-serif; font-weight: 400; }
+  .role-mono { font-family: "Roboto Mono", monospace; font-weight: 400; }
+  .role-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .role-meta {
+    display: block;
+    font-family: "Roboto Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .role-use {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin: 8px 0 0;
+  }
+
+  /* Type scale table */
+  .ds-table {
+    overflow-x: auto;
+    margin: 1rem 0 1.4rem;
+  }
+  .type-scale {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .type-scale th {
+    text-align: left;
+    font-family: "Open Sans", sans-serif;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 0 12px 8px 0;
+    border-bottom: 1px solid var(--wash);
+    white-space: nowrap;
+  }
+  .type-scale td {
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--wash);
+    vertical-align: top;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+  .type-scale td:first-child {
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .type-scale code { font-size: 12px; }
+
+  /* Specimens */
+  .specimens { margin: 1.4rem 0 1rem; }
+  .specimen {
+    border-top: 1px solid var(--wash);
+    padding: 14px 0 18px;
+  }
+  .ds-label {
+    font-family: "Roboto Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  .specimen-title {
+    font-family: "Roboto Slab", serif;
+    font-weight: 600;
+    font-size: 52.5px;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .specimen-section {
+    font-family: "Roboto Slab", serif;
+    font-weight: 600;
+    font-size: 31.5px;
+    line-height: 1.15;
+    color: var(--ink);
+    border-left: 0.25em solid var(--teal);
+    padding-left: 0.25em;
+  }
+  .specimen-body {
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 0;
+  }
+  .specimen .attributes { margin-top: 0; }
+
+  /* Layout wireframes */
+  .wireframes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 1.4rem 0 1.6rem;
+  }
+  .wire { margin: 0; min-width: 0; }
+  .wire-frame {
+    position: relative;
+    height: 300px;
+    background: var(--page);
+    border: 1px solid var(--wash);
+    padding: 16px 16px 16px 28px;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .wire-frame::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: var(--teal);
+  }
+  .wire-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .wire-avatar {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex: none;
+  }
+  .wire-name {
+    width: 72px;
+    height: 8px;
+    background: var(--ink);
+    opacity: 0.85;
+  }
+  .wire-nav {
+    margin-left: auto;
+    width: 110px;
+    height: 6px;
+    background: var(--wash);
+  }
+  .wire-h1 {
+    width: 68%;
+    height: 22px;
+    background: var(--ink);
+    opacity: 0.9;
+    margin-bottom: 9px;
+  }
+  .wire-meta {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .wire-meta span {
+    width: 44px;
+    height: 5px;
+    background: var(--wash);
+  }
+  .wire-shelf {
+    position: relative;
+    height: 3px;
+    background: var(--teal);
+    margin: 4px 0 16px;
+  }
+  .wire-shelf::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -4px;
+    width: 9px;
+    height: 9px;
+    background: var(--amber);
+  }
+  .wire-line {
+    height: 7px;
+    background: var(--wash);
+    margin-bottom: 8px;
+  }
+  .wire-line.w-90 { width: 90%; }
+  .wire-line.w-80 { width: 80%; }
+  .wire-line.w-70 { width: 70%; }
+  .wire-line.w-50 { width: 50%; }
+  .wire-homehead {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .wire-homehead span {
+    width: 58px;
+    height: 5px;
+    background: var(--wash);
+  }
+  .wire-mast {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 14px;
+    align-items: start;
+    margin-bottom: 14px;
+  }
+  .wire-mast-name {
+    height: 56px;
+    width: 90%;
+    background: var(--ink);
+    opacity: 0.9;
+  }
+  .wire-mast-note {
+    border-left: 2px solid var(--teal);
+    padding-left: 8px;
+  }
+  .wire-mast-note span {
+    display: block;
+    height: 5px;
+    background: var(--wash);
+    margin-bottom: 7px;
+  }
+  .wire-entry {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 7px 0;
+  }
+  .wire-entry span:nth-child(1) {
+    width: 52px;
+    height: 9px;
+    background: var(--ink);
+    opacity: 0.85;
+    flex: none;
+  }
+  .wire-entry span:nth-child(2) {
+    flex: 1;
+    height: 5px;
+    background: var(--wash);
+  }
+  .wire-entry span:nth-child(3) {
+    width: 46px;
+    height: 5px;
+    background: var(--teal-deep);
+    opacity: 0.8;
+    flex: none;
+  }
+  .wire-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .wire-social span {
+    width: 30px;
+    height: 5px;
+    background: var(--wash);
+  }
+  .wire-caption {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+  .wire-caption strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Component specimens */
+  .samples {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+    margin: 1.2rem 0 0;
+  }
+  .sample {
+    border-top: 1px solid var(--wash);
+    padding: 14px 0 18px;
+    min-width: 0;
+  }
+  .sample-wide { grid-column: 1 / -1; }
+  .sample-text {
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .sample-attributes { margin-top: 0; }
+  .samples .tabbed { margin: 10px 0 0; }
+
+  /* Theme states */
+  .theme-states {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 1.2rem 0 1.4rem;
+  }
+  .theme-state {
+    border-top: 2px solid var(--wash);
+    padding-top: 14px;
+    min-width: 0;
+  }
+  .theme-icon {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--wash);
+    border-radius: 50%;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .theme-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .theme-state-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .theme-state-use {
+    display: block;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+
+  @media (max-width: 640px) {
+    .swatches { grid-template-columns: repeat(2, 1fr); }
+    .chip { height: 64px; }
+    .token { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .token-head { display: none; }
+    .token-use { grid-column: 1 / -1; }
+    .type-roles { grid-template-columns: 1fr; }
+    .role-aa { font-size: 38px; }
+    .wireframes { grid-template-columns: 1fr; }
+    .samples { grid-template-columns: 1fr; }
+    .theme-states { grid-template-columns: 1fr; }
+    .specimen-title { font-size: 42px; }
+    .specimen-section { font-size: 26px; }
+
+    .ds-table { overflow-x: visible; }
+    .type-scale { display: block; min-width: 0; }
+    .type-scale thead { display: none; }
+    .type-scale tbody { display: block; }
+    .type-scale tr {
+      display: block;
+      border-bottom: 1px solid var(--wash);
+      padding: 12px 0;
+    }
+    .type-scale td {
+      display: block;
+      border: 0;
+      padding: 0 0 3px;
+    }
+    .type-scale td::before {
+      content: attr(data-label);
+      display: block;
+      font-family: "Open Sans", sans-serif;
+      font-weight: 600;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 1px;
+    }
+    .type-scale td:first-child {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .type-scale td:first-child::before { content: none; }
+  }
+</style>
+
+<div class="ds">
+  <header class="ds-head">
+    <h1>Design system</h1>
+    <p class="ds-meta">Night Field, last updated December 2026</p>
+  </header>
+  <div class="shelf" aria-hidden="true"></div>
+
+  <p class="ds-lead">
+    This is the working design guide for jacobtomlinson.dev: the palette, type, layout and
+    components shared by every page, and the rules for how they change between light and dark.
+  </p>
+  <p>
+    It is a living specimen. The swatches below are the site's colour tokens, and the type samples
+    and components are rendered with the site's own stylesheets. If a component changes, this page
+    changes in the same pull request.
+  </p>
+
+  <section class="ds-section" id="principles">
+    <h2>Principles</h2>
+    <p>Four rules keep the site consistent as pages are added.</p>
+    <ul>
+      <li><strong>Night Field is one palette with two settings.</strong> Each token has a light and a
+        dark value chosen together. Light is paper and ink; dark is the same sheet under a night sky.</li>
+      <li><strong>Teal carries structure; amber punctuates.</strong> Teal draws the spine, shelf rules,
+        borders and link underlines. Amber appears once per page as the square on the shelf rule.</li>
+      <li><strong>Slab for the record, sans for the reading, mono for the machine.</strong> Roboto Slab
+        names things, Open Sans carries prose, Roboto Mono marks code and data.</li>
+      <li><strong>Motion lives at the edges.</strong> Only the home page moves. The glyph field sits
+        behind the sheet and answers the pointer, never the content.</li>
+    </ul>
+  </section>
+
+  <section class="ds-section" id="colour">
+    <h2>Colour</h2>
+    <p>
+      Night Field is five core inks plus two paper tones. Semantic tokens sit on top of them and are
+      what components reference; raw hex values belong in this guide, not in markup.
+    </p>
+
+    <h3>Palette</h3>
+    <div class="swatches">
+      <div class="swatch">
+        <span class="chip" style="background:#0C1A1F"></span>
+        <span class="swatch-name">Night ink</span>
+        <span class="swatch-hex">#0C1A1F</span>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#1E2F35"></span>
+        <span class="swatch-name">Slate</span>
+        <span class="swatch-hex">#1E2F35</span>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#3DA4A4"></span>
+        <span class="swatch-name">Teal</span>
+        <span class="swatch-hex">#3DA4A4</span>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#A6E7DD"></span>
+        <span class="swatch-name">Mint</span>
+        <span class="swatch-hex">#A6E7DD</span>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#E4B45D"></span>
+        <span class="swatch-name">Amber</span>
+        <span class="swatch-hex">#E4B45D</span>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#F6FAF8"></span>
+        <span class="swatch-name">Paper</span>
+        <span class="swatch-hex">#F6FAF8</span>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#E1F1EE"></span>
+        <span class="swatch-name">Wash</span>
+        <span class="swatch-hex">#E1F1EE</span>
+      </div>
+    </div>
+
+    <h3>Semantic tokens</h3>
+    <p>Components use these names. Each pair holds the value used in light and dark mode.</p>
+    <div class="tokens">
+      <div class="token token-head">
+        <span>Token</span><span>Light</span><span>Dark</span><span>Use</span>
+      </div>
+      <div class="token">
+        <span class="token-name">--page</span>
+        <span class="token-val"><i class="mini" style="background:#F6FAF8"></i>#F6FAF8</span>
+        <span class="token-val"><i class="mini" style="background:#0C1A1F"></i>#0C1A1F</span>
+        <span class="token-use">Page and header surface</span>
+      </div>
+      <div class="token">
+        <span class="token-name">--ink</span>
+        <span class="token-val"><i class="mini" style="background:#0C1A1F"></i>#0C1A1F</span>
+        <span class="token-val"><i class="mini" style="background:#EAF2F0"></i>#EAF2F0</span>
+        <span class="token-use">Body copy and headings</span>
+      </div>
+      <div class="token">
+        <span class="token-name">--ink-soft</span>
+        <span class="token-val"><i class="mini" style="background:#3D4F55"></i>#3D4F55</span>
+        <span class="token-val"><i class="mini" style="background:#9CB0B4"></i>#9CB0B4</span>
+        <span class="token-use">Notes, descriptions and blockquotes</span>
+      </div>
+      <div class="token">
+        <span class="token-name">--muted</span>
+        <span class="token-val"><i class="mini" style="background:#56696F"></i>#56696F</span>
+        <span class="token-val"><i class="mini" style="background:#80989D"></i>#80989D</span>
+        <span class="token-use">Metadata, captions and footer</span>
+      </div>
+      <div class="token">
+        <span class="token-name">--teal</span>
+        <span class="token-val"><i class="mini" style="background:#3DA4A4"></i>#3DA4A4</span>
+        <span class="token-val"><i class="mini" style="background:#3DA4A4"></i>#3DA4A4</span>
+        <span class="token-use">Spine, shelf rule, borders and underlines</span>
+      </div>
+      <div class="token">
+        <span class="token-name">--teal-deep</span>
+        <span class="token-val"><i class="mini" style="background:#1D5E61"></i>#1D5E61</span>
+        <span class="token-val"><i class="mini" style="background:#A6E7DD"></i>#A6E7DD</span>
+        <span class="token-use">Link hover, inline code and meta accents</span>
+      </div>
+      <div class="token">
+        <span class="token-name">--wash</span>
+        <span class="token-val"><i class="mini" style="background:#E1F1EE"></i>#E1F1EE</span>
+        <span class="token-val"><i class="mini" style="background:#1E2F35"></i>#1E2F35</span>
+        <span class="token-use">Hover fields, quiet surfaces and hairlines</span>
+      </div>
+      <div class="token">
+        <span class="token-name">--amber</span>
+        <span class="token-val"><i class="mini" style="background:#E4B45D"></i>#E4B45D</span>
+        <span class="token-val"><i class="mini" style="background:#E4B45D"></i>#E4B45D</span>
+        <span class="token-use">The shelf tab, once per page</span>
+      </div>
+      <div class="token">
+        <span class="token-name">--mint</span>
+        <span class="token-val"><i class="mini" style="background:#A6E7DD"></i>#A6E7DD</span>
+        <span class="token-val"><i class="mini" style="background:#A6E7DD"></i>#A6E7DD</span>
+        <span class="token-use">Spark trail and accent glyphs</span>
+      </div>
+    </div>
+    <p class="ds-note">
+      Alerts keep the same logic: info is teal and mint, warning is amber, danger is a muted clay
+      red, each with a surface that lifts slightly off the page in both modes.
+    </p>
+  </section>
+
+  <section class="ds-section" id="typography">
+    <h2>Typography</h2>
+    <p>
+      Three families do all the work. Display and body are deliberately distinct: the slab has the
+      weight of a printed name, the sans has the quiet of a page of text.
+    </p>
+
+    <div class="type-roles">
+      <div class="type-role">
+        <span class="role-aa role-display">Aa</span>
+        <span class="role-name">Roboto Slab</span>
+        <span class="role-meta">Display, 600</span>
+        <p class="role-use">Masthead, page and section titles, index entries.</p>
+      </div>
+      <div class="type-role">
+        <span class="role-aa role-body">Aa</span>
+        <span class="role-name">Open Sans</span>
+        <span class="role-meta">Body, 400 and 600</span>
+        <p class="role-use">Prose, lists, links, navigation and labels.</p>
+      </div>
+      <div class="type-role">
+        <span class="role-aa role-mono">Aa</span>
+        <span class="role-name">Roboto Mono</span>
+        <span class="role-meta">Code, 400</span>
+        <p class="role-use">Code, commands, token names and hex values.</p>
+      </div>
+    </div>
+
+    <h3>Scale</h3>
+    <div class="ds-table">
+      <table class="type-scale">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Size</th>
+            <th>Setting</th>
+            <th>Used for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+<td>Masthead</td>
+<td data-label="Size"><code>clamp(4rem, 9.15vw, 8.5rem)</code></td>
+<td data-label="Setting">Roboto Slab 600, 0.94 leading</td>
+<td data-label="Used for">The name on the home page</td>
+</tr>
+          <tr>
+<td>Page title</td>
+<td data-label="Size">52.5px (2.5em)</td>
+<td data-label="Setting">Roboto Slab 600</td>
+<td data-label="Used for">Article, list and page titles</td>
+</tr>
+          <tr>
+<td>Section</td>
+<td data-label="Size">31.5px (1.5em)</td>
+<td data-label="Setting">Roboto Slab 600, teal left bar</td>
+<td data-label="Used for">Section headings in articles and lists</td>
+</tr>
+          <tr>
+<td>Subsection</td>
+<td data-label="Size">26.25px (1.25em)</td>
+<td data-label="Setting">Roboto Slab 600, teal left bar</td>
+<td data-label="Used for">Group headings</td>
+</tr>
+          <tr>
+<td>Body</td>
+<td data-label="Size">21px desktop, 18px mobile</td>
+<td data-label="Setting">Open Sans 400, 1.6 leading</td>
+<td data-label="Used for">Prose, lists and quotes</td>
+</tr>
+          <tr>
+<td>Meta</td>
+<td data-label="Size">12.6px (0.6em)</td>
+<td data-label="Setting">Open Sans 400</td>
+<td data-label="Used for">Dates, reading time, tags, captions, footer</td>
+</tr>
+          <tr>
+<td>Ledger</td>
+<td data-label="Size">33px / 15px / 12.5px</td>
+<td data-label="Setting">Slab 600 / Sans 400 / Sans 600</td>
+<td data-label="Used for">Home index: title, description and meta</td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Specimens</h3>
+    <div class="specimens">
+      <div class="specimen">
+        <p class="ds-label">Page title · Roboto Slab 600 · 52.5px</p>
+        <div class="specimen-title">The majority of your users</div>
+      </div>
+      <div class="specimen">
+        <p class="ds-label">Section heading · Roboto Slab 600 · 31.5px</p>
+        <div class="specimen-section">Context</div>
+      </div>
+      <div class="specimen">
+        <p class="ds-label">Body · Open Sans 400 · 21px / 1.6</p>
+        <p class="specimen-body">The majority of your users don't read your changelog.</p>
+      </div>
+      <div class="specimen">
+        <p class="ds-label">Meta · Open Sans 400 · 12.6px</p>
+        <div class="attributes">
+          <small><i class="fas fa-calendar" title="Published date"></i> <span>Dec 17, 2026</span></small>
+          <small><i class="fas fa-stopwatch" title="Reading time"></i> 9 minute read</small>
+          <small><i class="fa fa-tags" title="Tags"></i> <a href="/tags/ai/">#ai</a>, <a href="/tags/coding/">#coding</a></small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section" id="layout">
+    <h2>Layout</h2>
+    <p>
+      Every page sits in an 800px reading column, inset 1.5rem from the viewport. A teal spine runs
+      down the left edge of the page, and a shelf rule with the amber tab separates the header from
+      the body. The home page is the exception: a full-bleed sheet with a wide masthead and the index.
+    </p>
+
+    <div class="wireframes">
+      <figure class="wire">
+        <div class="wire-frame">
+          <div class="wire-head">
+            <span class="wire-avatar"></span>
+            <span class="wire-name"></span>
+            <span class="wire-nav"></span>
+          </div>
+          <div class="wire-h1"></div>
+          <div class="wire-meta"><span></span><span></span><span></span></div>
+          <div class="wire-shelf"></div>
+          <div class="wire-line w-90"></div>
+          <div class="wire-line w-80"></div>
+          <div class="wire-line w-50"></div>
+          <div class="wire-line w-90"></div>
+          <div class="wire-line w-70"></div>
+        </div>
+        <figcaption class="wire-caption">
+          <strong>Article page.</strong> Spine at the viewport edge, header, title, metadata, shelf
+          rule, then the body column.
+        </figcaption>
+      </figure>
+      <figure class="wire">
+        <div class="wire-frame">
+          <div class="wire-homehead"><span></span><span></span></div>
+          <div class="wire-mast">
+            <div class="wire-mast-name"></div>
+            <div class="wire-mast-note"><span></span><span></span><span></span></div>
+          </div>
+          <div class="wire-shelf"></div>
+          <div class="wire-entry"><span></span><span></span><span></span></div>
+          <div class="wire-entry"><span></span><span></span><span></span></div>
+          <div class="wire-entry"><span></span><span></span><span></span></div>
+          <div class="wire-social"><span></span><span></span><span></span></div>
+        </div>
+        <figcaption class="wire-caption">
+          <strong>Home sheet.</strong> Running head, masthead and note, shelf rule, three index
+          entries and the social links.
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3>Breakpoints</h3>
+    <ul>
+      <li><strong>960px.</strong> The home sheet becomes one column and the spine narrows from 9px to
+        5px. The masthead drops to a single display size.</li>
+      <li><strong>600px.</strong> Article body copy drops from 21px to 18px; the header gains
+        breathing room and its theme control becomes a 44px target.</li>
+      <li><strong>Always.</strong> Content stays in an 800px column with 1.5rem padding, and line
+        length stays under 80 characters at 21px.</li>
+    </ul>
+  </section>
+
+  <section class="ds-section" id="components">
+    <h2>Components</h2>
+    <p>
+      These are the working parts of an article or talk page. They are the same markup the templates
+      produce, shown here so a change can be judged in place.
+    </p>
+
+    <div class="samples">
+      <div class="sample">
+        <p class="ds-label">Inline link</p>
+        <p class="sample-text">Read the <a href="/posts/">archive</a> or the <a href="/about/">bio</a>.</p>
+      </div>
+      <div class="sample">
+        <p class="ds-label">Inline code</p>
+        <p class="sample-text">Run <code>hugo --gc</code> to rebuild the site.</p>
+      </div>
+      <div class="sample">
+        <p class="ds-label">Meta row</p>
+        <div class="attributes sample-attributes">
+          <small><i class="fas fa-calendar" title="Published date"></i> <span>Dec 17, 2026</span></small>
+          <small><i class="fas fa-stopwatch" title="Reading time"></i> 9 minute read</small>
+          <small><i class="fa fa-tags" title="Tags"></i> <a href="/tags/ai/">#ai</a>, <a href="/tags/media/">#media</a></small>
+        </div>
+      </div>
+      <div class="sample">
+        <p class="ds-label">Blockquote</p>
+        <blockquote>The majority of your users don't read your changelog.</blockquote>
+      </div>
+      <div class="sample sample-wide">
+        <p class="ds-label">Code block</p>
+        <pre><code>hugo --gc --destination public
+python3 -m http.server 8000 -d public</code></pre>
+      </div>
+      <div class="sample sample-wide">
+        <p class="ds-label">Alerts</p>
+        <p class="alert alert-info">This is part two in a series.</p>
+        <p class="alert alert-warning">This talk has moved to a new venue.</p>
+        <p class="alert alert-danger">This post has been superseded.</p>
+      </div>
+      <div class="sample sample-wide">
+        <p class="ds-label">Tabs</p>
+        <div class="tabbed">
+          <form>
+            <input type="radio" id="tab-demo-1" name="css-tabs" checked>
+            <input type="radio" id="tab-demo-2" name="css-tabs">
+            <ul class="tabs">
+              <li class="tab"><label for="tab-demo-1">Light</label></li>
+              <li class="tab"><label for="tab-demo-2">Dark</label></li>
+            </ul>
+            <div class="tab-content"><p class="sample-text">Paper, night ink, teal and amber.</p></div>
+            <div class="tab-content"><p class="sample-text">Night ink, slate, mint and amber.</p></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section" id="imagery">
+    <h2>Imagery</h2>
+    <p>
+      Images are part of the page, not decoration wrapped around it.
+    </p>
+    <ul>
+      <li><strong>Article images.</strong> Full column width, square corners and no border. Captions
+        sit underneath in muted meta type.</li>
+      <li><strong>Talk thumbnails.</strong> 16:9 crops with square corners; the featured grid keeps
+        the images as the loudest element on the talk index.</li>
+      <li><strong>Profile picture.</strong> Circular, with a 2px teal ring in the header and no
+        treatment inside article content.</li>
+    </ul>
+  </section>
+
+  <section class="ds-section" id="motion">
+    <h2>Motion</h2>
+    <p>
+      Motion is confined to the home page. A field of binary glyphs sits behind the sheet, fading
+      toward the centre and brightening at the edges. It is ambient life, not a focal point.
+    </p>
+    <ul>
+      <li><strong>Ambient.</strong> Glyphs flip on their own at a slow, uneven rate, mostly where
+        the eye is not looking.</li>
+      <li><strong>Pointer.</strong> Moving a pointer adds a small spark trail around it and speeds
+        up the field briefly. The response is local and fades within a moment.</li>
+      <li><strong>Calm.</strong> Article pages do not animate. With <code>prefers-reduced-motion</code>
+        the field stops and transitions are removed; if the canvas fails, the page is complete
+        without it.</li>
+    </ul>
+    <p><a href="/">See the field on the home page</a>. Tuning lives in <code>assets/js/landing.js</code>.</p>
+  </section>
+
+  <section class="ds-section" id="theme">
+    <h2>Theme</h2>
+    <p>
+      Light and dark are two settings of the same palette, not a filter. System is the default and
+      follows <code>prefers-color-scheme</code> live; the header control cycles
+      System, Light and Dark, and remembers the choice.
+    </p>
+    <div class="theme-states">
+      <div class="theme-state">
+        <span class="theme-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="theme-state-name">System</span>
+        <span class="theme-state-use">Default. Follows the operating system and reacts if it changes.</span>
+      </div>
+      <div class="theme-state">
+        <span class="theme-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </span>
+        <span class="theme-state-name">Light</span>
+        <span class="theme-state-use">Pinned to paper. Ignores changes to the operating system.</span>
+      </div>
+      <div class="theme-state">
+        <span class="theme-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+        <span class="theme-state-name">Dark</span>
+        <span class="theme-state-use">Pinned to the night field, with mint as the accent.</span>
+      </div>
+    </div>
+    <p>
+      The chosen mode is stored in <code>localStorage</code> under <code>jt-theme</code> as
+      <code>system</code>, <code>light</code> or <code>dark</code>. The resolved theme is written
+      to the <code>data-theme</code> attribute on <code>&lt;html&gt;</code>, with the mode on
+      <code>data-theme-mode</code>. A <code>?theme=light|dark|system</code> query parameter previews
+      a mode without saving it.
+    </p>
+  </section>
+
+  <section class="ds-section" id="accessibility">
+    <h2>Accessibility</h2>
+    <ul>
+      <li><strong>Contrast.</strong> Ink on page is 16.9:1 in light mode and 15.6:1 in dark; muted
+        metadata stays at 5.5:1 or better. Teal and amber are reserved for rules, bars and marks;
+        hover and accent text use teal-deep.</li>
+      <li><strong>Focus.</strong> Links, buttons and fields take a 2px teal-deep outline, offset 3px,
+        when focused by keyboard.</li>
+      <li><strong>Motion.</strong> The home field stops under <code>prefers-reduced-motion</code>, and
+        the header control removes its transition.</li>
+      <li><strong>Targets.</strong> The theme control is a 34px circle on desktop and 44px on small
+        screens. Social links keep a 44px touch height on the home page.</li>
+      <li><strong>Language.</strong> Labels are sentence case and named by what they do; the theme
+        control's accessible name states the current mode and what the next click will do.</li>
+    </ul>
+  </section>
+
+  <section class="ds-section" id="source">
+    <h2>Source</h2>
+    <p>The guide is maintained with the theme, in <code>themes/working</code>.</p>
+    <ul>
+      <li><code>assets/css/colors.css</code> — tokens and their light and dark values.</li>
+      <li><code>assets/css/text.css</code> — type, links, quotes and metadata.</li>
+      <li><code>assets/css/layout.css</code> — page spine, shelf rule, header and theme control.</li>
+      <li><code>assets/css/images.css</code> — images, captions and the header avatar.</li>
+      <li><code>assets/js/landing.js</code> — the theme controller and the home glyph field.</li>
+    </ul>
+  </section>
+</div>
+{{ end }}

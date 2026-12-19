@@ -1,6 +1,5 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-{{- if .IsHome }}
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#F6FAF8" id="theme-color-meta" />
 <script>
@@ -16,7 +15,6 @@
     document.documentElement.dataset.theme = theme;
   })();
 </script>
-{{- end }}
 
 <title>{{ if .Page.Title }}{{if ne .Page.Title .Site.Title}}{{ .Page.Title }} - {{ end }}{{ end }}{{ .Site.Title }}
 </title>
@@ -60,9 +58,6 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="msapplication-TileColor" content="#00aba9">
-{{- if not .IsHome }}
-<meta name="theme-color" content="#ffffff">
-{{- end }}
 
 
 {{ if isset .Params "canonical" }}

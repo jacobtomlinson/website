@@ -3,6 +3,7 @@ body {
   min-width: 350px;
   max-width: 100%;
   overflow-x: hidden;
+  background: var(--page);
 }
 
 h1 small {
@@ -17,6 +18,36 @@ hr {
   padding: 1.5rem;
   max-width: 800px;
   margin: 0 auto;
+}
+
+/* Page spine — the same binding as the landing sheet, carried onto every page */
+.spine {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  background: var(--teal);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Shelf rule — one firm line with the amber catalogue tab */
+.shelf {
+  position: relative;
+  height: 3px;
+  margin: 1.2rem 0 1.5rem;
+  background: var(--teal);
+}
+
+.shelf::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -5px;
+  width: 12px;
+  height: 12px;
+  background: var(--amber);
 }
 
 .header {
@@ -44,6 +75,21 @@ hr {
 .header a {
   margin-left: 1rem;
   margin-right: 1rem;
+}
+
+.header .left strong {
+  font-family: "Roboto Slab", serif;
+  font-weight: 600;
+}
+
+.header .right {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.header .right nav {
+  min-width: 0;
 }
 
 .header .left {
@@ -212,7 +258,7 @@ article>div:first-child {
   aspect-ratio: 16/9;
   object-fit: cover;
   object-position: center;
-  border-radius: 0.25em;
+  border-radius: 0;
 }
 
 .featured-talk .attributes {
@@ -237,4 +283,95 @@ td {
   vertical-align: top;
   padding-right: 1em;
   padding-bottom: 1em;
+}
+
+
+/* Theme toggle — shown in the header on every page except home, which has its own copy */
+.theme-toggle {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  flex: none;
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon,
+.theme-toggle .icon-system {
+  display: none;
+}
+
+[data-theme-mode="light"] .theme-toggle .icon-sun { display: block; }
+[data-theme-mode="dark"] .theme-toggle .icon-moon { display: block; }
+[data-theme-mode="system"] .theme-toggle .icon-system { display: block; }
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--teal-deep);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover {
+    color: var(--teal-deep);
+    background-color: var(--wash);
+  }
+}
+
+/* Visible keyboard focus for every interactive element */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--teal-deep);
+  outline-offset: 3px;
+}
+
+@media only screen and (max-width: 960px) {
+  .spine {
+    width: 5px;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .header .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer .nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle {
+    transition: none;
+  }
 }

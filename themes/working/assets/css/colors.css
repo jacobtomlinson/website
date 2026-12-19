@@ -1,21 +1,86 @@
+/* Night Field — the site's design tokens.
+   Raw palette: night ink #0C1A1F, slate #1E2F35, teal #3DA4A4, mint #A6E7DD,
+   amber #E4B45D, paper #F6FAF8. Semantic tokens switch with the theme. */
 :root {
-  --primary: hsl(180, 46%, 44%);
-  --primary-dark: hsl(180, 46%, 30%);
-  --brand-grey: hsl(222, 19%, 27%);
-  --brand-yellow: hsl(38, 94%, 67%);
-  --brand-red: hsl(358, 65%, 46%);
-  --brand-purple: hsl(263, 49%, 73%);
-  --light-background: white;
-  --dark-background: black;
-  --light-text: #333333;
-  --dark-text: #dddddd;
+  color-scheme: light;
 
-  --info-text: hsl(222, 92%, 60%);
-  --info-background: hsl(215, 92%, 98%);
+  /* Night Field — light */
+  --page: #F6FAF8;
+  --ink: #0C1A1F;
+  --ink-soft: #3D4F55;
+  --muted: #56696F;
+  --teal: #3DA4A4;
+  --teal-deep: #1D5E61;
+  --mint: #A6E7DD;
+  --amber: #E4B45D;
+  --wash: #E1F1EE;
+  --hover-bar: #3DA4A4;
 
-  --warning-text: hsl(38, 94%, 40%);
-  --warning-background: hsl(50, 92%, 96%);
+  /* Code surfaces */
+  --code-bg: #0C1A1F;
+  --code-ink: #EAF2F0;
+  --code-rule: #3DA4A4;
+  --line-highlight: #1E2F35;
 
-  --danger-text: hsl(358, 65%, 51%);
-  --danger-background: hsl(0, 59%, 97%);
+  /* Status colours */
+  --info-text: #1D5E61;
+  --info-background: #E1F1EE;
+  --warning-text: #855A12;
+  --warning-background: #FBF3E1;
+  --danger-text: #9E3E3B;
+  --danger-background: #FBECEA;
+
+  /* Legacy names used by existing components */
+  --primary: var(--teal);
+  --primary-dark: var(--teal-deep);
+  --brand-grey: var(--ink-soft);
+  --brand-yellow: var(--amber);
+  --brand-red: #9E3E3B;
+  --brand-purple: #6B5B95;
+  --light-background: var(--page);
+  --dark-background: #1E2F35;
+  --light-text: var(--ink);
+  --dark-text: var(--ink);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Night Field — dark */
+  --page: #0C1A1F;
+  --ink: #EAF2F0;
+  --ink-soft: #9CB0B4;
+  --muted: #80989D;
+  --teal: #3DA4A4;
+  --teal-deep: #A6E7DD;
+  --mint: #A6E7DD;
+  --amber: #E4B45D;
+  --wash: #1E2F35;
+  --hover-bar: #A6E7DD;
+
+  /* Code surfaces */
+  --code-bg: #1E2F35;
+  --code-ink: #EAF2F0;
+  --code-rule: #3DA4A4;
+  --line-highlight: #263940;
+
+  /* Status colours */
+  --info-text: #A6E7DD;
+  --info-background: #162B30;
+  --warning-text: #E4B45D;
+  --warning-background: #2A2216;
+  --danger-text: #F0A29E;
+  --danger-background: #2C1A1B;
+
+  /* Legacy names used by existing components */
+  --primary: var(--teal);
+  --primary-dark: var(--teal-deep);
+  --brand-grey: var(--ink-soft);
+  --brand-yellow: var(--amber);
+  --brand-red: #F0A29E;
+  --brand-purple: #B8A6E0;
+  --light-background: var(--page);
+  --dark-background: #1E2F35;
+  --light-text: var(--ink);
+  --dark-text: var(--ink);
 }
