@@ -3,19 +3,502 @@
 {{ end }}
 
 {{ define "main" }}
-<div class="index">
-  <h1>{{ .Site.Title }}</h1>
-  <div class="index-nav">
-    {{- partial "nav.html" . -}}
-  </div>
+<style>
+html { font-size: 100%; }
+.content { padding: 0; max-width: none; margin: 0; }
 
-  <code id="animation"></code>
-</div>
+/* Neutralise the theme's global anchor underline/colour for this page's links */
+body a:link, body a:visited, body a:hover, body a:active {
+  box-shadow: none;
+  text-decoration: none;
+}
+body .entry:link, body .entry:visited, body .entry:active { color: var(--ink); }
+body .social:link, body .social:visited, body .social:active { color: var(--ink); }
+    @font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/OpenSans-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/OpenSans-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Roboto Slab'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/RobotoSlab-600.woff2') format('woff2'); }
+    @font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/RobotoMono-400.woff2') format('woff2'); }
+
+    :root {
+      /* Night Field — light mode */
+      --page: #F6FAF8;
+      --ink: #0C1A1F;
+      --ink-soft: #3D4F55;
+      --muted: #56696F;
+      --teal: #3DA4A4;
+      --teal-deep: #1D5E61;
+      --mint: #A6E7DD;
+      --amber: #E4B45D;
+      --wash: #E1F1EE;
+      --hover-bar: #3DA4A4;
+      --font-body: "Open Sans", system-ui, sans-serif;
+      --font-display: "Roboto Slab", Georgia, serif;
+      --pad-x: clamp(28px, 8vw, 118px);
+    }
+
+    [data-theme="dark"] {
+      /* Night Field — dark mode */
+      --page: #0C1A1F;
+      --ink: #EAF2F0;
+      --ink-soft: #9CB0B4;
+      --muted: #80989D;
+      --teal: #3DA4A4;
+      --teal-deep: #A6E7DD;
+      --mint: #A6E7DD;
+      --amber: #E4B45D;
+      --wash: #1E2F35;
+      --hover-bar: #A6E7DD;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-width: 320px;
+      font-size: 16px;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection { background: var(--teal); color: #0C1A1F; }
+
+    #binary-field {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    .spine {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 9px;
+      background: var(--teal);
+      z-index: 2;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 34px var(--pad-x) 46px;
+    }
+
+    .running-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      color: var(--muted);
+    }
+
+    .head-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .theme-toggle {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .theme-toggle .icon-sun,
+    .theme-toggle .icon-moon,
+    .theme-toggle .icon-system { display: none; }
+    [data-theme-mode="light"] .theme-toggle .icon-sun { display: block; }
+    [data-theme-mode="dark"] .theme-toggle .icon-moon { display: block; }
+    [data-theme-mode="system"] .theme-toggle .icon-system { display: block; }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--teal-deep);
+      outline-offset: 3px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .theme-toggle:hover {
+        color: var(--teal-deep);
+        background-color: var(--wash);
+      }
+    }
+
+    .sheet {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+      grid-template-areas:
+        "name bio"
+        "rule rule"
+        "index index"
+        "socials socials";
+      align-content: center;
+      column-gap: clamp(40px, 5vw, 72px);
+    }
+
+    h1 {
+      grid-area: name;
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(4rem, 9.15vw, 8.5rem);
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .note {
+      grid-area: bio;
+      align-self: start;
+      margin-top: 14px;
+      padding-left: 22px;
+      border-left: 2px solid var(--teal);
+      max-width: 430px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.62;
+      color: var(--ink-soft);
+    }
+
+    /* One firm shelf line under the masthead, with a small amber catalogue tab */
+    .rule {
+      grid-area: rule;
+      position: relative;
+      height: 4px;
+      margin-top: 38px;
+      background: var(--teal);
+    }
+
+    .rule::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: -7px;
+      width: 14px;
+      height: 14px;
+      background: var(--amber);
+    }
+
+    .index {
+      grid-area: index;
+      display: flex;
+      flex-direction: column;
+      margin-top: 26px;
+    }
+
+    .entry {
+      position: relative;
+      z-index: 0;
+      display: grid;
+      grid-template-columns: clamp(150px, 14vw, 196px) minmax(0, 1fr) auto;
+      align-items: baseline;
+      column-gap: clamp(18px, 2.2vw, 28px);
+      padding: 20px 0;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .entry::after {
+      content: "";
+      position: absolute;
+      inset: 6px -16px;
+      background: var(--wash);
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.16s ease;
+    }
+
+    .entry::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 14px;
+      bottom: 14px;
+      width: 3px;
+      background: var(--hover-bar);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.18s ease;
+    }
+
+    .entry:focus-visible::after { opacity: 1; }
+    .entry:focus-visible::before { transform: scaleY(1); }
+    .entry:focus-visible .entry-title { color: var(--teal-deep); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .entry:hover::after { opacity: 1; }
+      .entry:hover::before { transform: scaleY(1); }
+      .entry:hover .entry-title { color: var(--teal-deep); }
+    }
+
+    .entry-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 33px;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      transition: color 0.16s ease;
+    }
+
+    .entry-desc {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .entry-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      color: var(--teal-deep);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .entry:focus-visible,
+    .social:focus-visible {
+      outline: 2px solid var(--teal-deep);
+      outline-offset: 4px;
+    }
+
+    .socials {
+      grid-area: socials;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 26px;
+      margin-top: 34px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .social {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      min-height: 34px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    .social svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      display: block;
+      flex: none;
+    }
+
+    .social::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--hover-bar);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.18s ease;
+    }
+
+    .social:focus-visible { color: var(--teal-deep); }
+    .social:focus-visible::after { transform: scaleX(1); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .social:hover { color: var(--teal-deep); }
+      .social:hover::after { transform: scaleX(1); }
+    }
+
+    /* Tablet and mobile: one column, stacked cover above the ledger */
+    @media (max-width: 960px) {
+      .spine { width: 5px; }
+      .page { padding: 20px clamp(22px, 5vw, 44px) 34px; }
+      .running-head { font-size: 11.5px; }
+      .theme-toggle { width: 44px; height: 44px; margin: -6px -10px -6px 0; }
+
+      .sheet {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "name"
+          "bio"
+          "rule"
+          "index"
+          "socials";
+        align-content: center;
+      }
+
+      h1 {
+        font-size: clamp(3.2rem, 14.6vw, 3.9rem);
+        line-height: 0.96;
+      }
+
+      .note {
+        margin-top: 24px;
+        padding-left: 16px;
+        border-left: 2px solid var(--teal);
+      }
+
+      .note p {
+        font-size: 16px;
+        line-height: 1.58;
+      }
+
+      .rule {
+        margin-top: 28px;
+        height: 4px;
+      }
+
+      .rule::after {
+        width: 12px;
+        height: 12px;
+        top: -6px;
+      }
+
+      .index { margin-top: 14px; }
+
+      .entry {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "title meta"
+          "desc desc";
+        column-gap: 16px;
+        row-gap: 7px;
+        padding: 16px 0;
+      }
+
+      .entry-title { grid-area: title; font-size: 27px; }
+      .entry-desc { grid-area: desc; font-size: 14px; }
+      .entry-meta { grid-area: meta; font-size: 12px; }
+
+      .entry::after { inset: 2px -12px; }
+      .entry::before { left: -12px; top: 10px; bottom: 10px; }
+
+      .socials {
+        margin-top: 28px;
+        gap: 4px 20px;
+        font-size: 13.5px;
+      }
+
+      .social {
+        min-height: 44px;
+        padding: 12px 0;
+      }
+
+      .social svg { width: 17px; height: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .entry::after, .entry::before, .entry-title,
+      .social, .social::after, .theme-toggle { transition: none; }
+    }
+</style>
+
+  <canvas id="binary-field" aria-hidden="true"></canvas>
+  <span class="spine" aria-hidden="true"></span>
+
+  <main class="page">
+    <header class="running-head">
+      <span>jacobtomlinson.dev</span>
+      <span class="head-meta">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: System. Switch to light mode">
+          <svg class="icon-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </span>
+    </header>
+
+    <div class="sheet">
+      <h1>Jacob <br />Tomlinson</h1>
+
+      <div class="note">
+        <p>
+          I build open source software at NVIDIA and enjoy writing and speaking
+          about it.
+        </p>
+      </div>
+
+      <div class="rule" aria-hidden="true"></div>
+
+      <nav class="index" aria-label="Site index">
+        <a class="entry" href="/posts/">
+          <span class="entry-title">Blog</span>
+          <span class="entry-desc">Essays, tutorials and notes on building open source software.</span>
+          <span class="entry-meta">Essays, tutorials and quick tips</span>
+        </a>
+        <a class="entry" href="/talks/">
+          <span class="entry-title">Talks</span>
+          <span class="entry-desc">An archive of my previous conference talks and tutorials.</span>
+          <span class="entry-meta">Conference talks and workshops</span>
+        </a>
+        <a class="entry" href="/about/">
+          <span class="entry-title">About</span>
+          <span class="entry-desc">Short, medium and long bios for easy reuse.</span>
+          <span class="entry-meta">Bios of various lengths</span>
+        </a>
+      </nav>
+
+      <nav class="socials" aria-label="Social profiles">
+        <a class="social" href="{{ .Site.Params.github }}">
+          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="social" href="{{ .Site.Params.bluesky }}">
+          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9l0 0c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8l0 0c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z"/></svg>
+          <span>Bluesky</span>
+        </a>
+        <a class="social" href="{{ .Site.Params.linkedin }}">
+          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </nav>
+    </div>
+  </main>
 {{ end }}
 
 {{ define "footer" }}
 <!-- No footer -->
-{{ end }}
-
-{{ define "scripts" }}
 {{ end }}
