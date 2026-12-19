@@ -42,6 +42,10 @@
 
 {{ end }}
 
+{{ if ne .Params.type "simple" }}
+<div class="shelf" aria-hidden="true"></div>
+{{ end }}
+
 <!-- Content -->
 
 <article>{{ .Content }}</article>

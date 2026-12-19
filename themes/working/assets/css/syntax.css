@@ -1,8 +1,8 @@
 pre code {
   font-size: 0.7em;
-  color: var(--dark-text);
-  background-color: #282a36;
-  border-left: #ff79c6 0.4rem solid;
+  color: var(--code-ink);
+  background-color: var(--code-bg);
+  border-left: var(--code-rule) 0.4rem solid;
   border-radius: 0;
 }
 
@@ -14,12 +14,12 @@ pre code {
 /* LineTableTD */ .chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
 /* LineTable */ .chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
 /* LineHighlight */ .chroma .hl {
-    background-color: hsl(231, 15%, 25%);
+    background-color: var(--line-highlight);
     width: 100%;
     display: block;
     margin-left: -1.9rem;
     padding-left: 1.5rem;
-    border-left: #BD93F9 0.4rem solid;
+    border-left: var(--amber) 0.4rem solid;
     margin-right: -1.9rem;
     padding-right: 1.5rem;
 }
