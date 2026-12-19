@@ -424,7 +424,7 @@ Congratulations, you are now working with docker. Hopefully you can see the powe
 [django]: https://www.djangoproject.com/
 [docker]: https://www.docker.com/
 [docker-compose]: https://docs.docker.com/compose/
-[docker-compose-django]: https://docs.docker.com/compose/django/
+[docker-compose-django]: https://docs.docker.com/compose/gettingstarted/
 [docker-hub]: https://hub.docker.com/
 [docker-hub-httpd]: https://registry.hub.docker.com/_/httpd/
 [docker-orchestration]: https://blog.docker.com/2015/02/orchestrating-docker-with-machine-swarm-and-compose/
