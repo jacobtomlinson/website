@@ -1,11 +1,11 @@
 /* Night Field — the site's design tokens.
    Raw palette: night ink #0C1A1F, slate #1E2F35, teal #3DA4A4, mint #A6E7DD,
-   amber #E4B45D, paper #F6FAF8. Semantic tokens switch with the theme. */
+   amber #E4B45D, white #FFFFFF. Semantic tokens switch with the theme. */
 :root {
   color-scheme: light;
 
   /* Night Field — light */
-  --page: #F6FAF8;
+  --page: #FFFFFF;
   --ink: #0C1A1F;
   --ink-soft: #3D4F55;
   --muted: #56696F;

@@ -22,7 +22,7 @@
         toggle.setAttribute('aria-label', 'Theme: ' + MODE_LABELS[mode] + '. Switch to ' + MODE_LABELS[nm].toLowerCase() + ' mode.');
         toggle.setAttribute('title', 'Theme: ' + MODE_LABELS[mode]);
       }
-      if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0C1A1F' : '#F6FAF8');
+      if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0C1A1F' : '#FFFFFF');
     }
 
     function notify() {

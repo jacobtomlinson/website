@@ -537,7 +537,7 @@
     <p>Four rules keep the site consistent as pages are added.</p>
     <ul>
       <li><strong>Night Field is one palette with two settings.</strong> Each token has a light and a
-        dark value chosen together. Light is paper and ink; dark is the same sheet under a night sky.</li>
+        dark value chosen together. Light is white and ink; dark is the same sheet under a night sky.</li>
       <li><strong>Teal carries structure; amber punctuates.</strong> Teal draws shelf rules,
         borders and link underlines. Amber appears once per page as the
         square on the shelf rule.</li>
@@ -551,7 +551,7 @@
   <section class="ds-section" id="colour">
     <h2>Colour</h2>
     <p>
-      Night Field is five core inks plus two paper tones. Semantic tokens sit on top of them and are
+      Night Field is five core inks plus white and a teal wash. Semantic tokens sit on top of them and are
       what components reference; raw hex values belong in this guide, not in markup.
     </p>
 
@@ -583,9 +583,9 @@
         <span class="swatch-hex">#E4B45D</span>
       </div>
       <div class="swatch">
-        <span class="chip" style="background:#F6FAF8"></span>
-        <span class="swatch-name">Paper</span>
-        <span class="swatch-hex">#F6FAF8</span>
+        <span class="chip" style="background:#FFFFFF"></span>
+        <span class="swatch-name">White</span>
+        <span class="swatch-hex">#FFFFFF</span>
       </div>
       <div class="swatch">
         <span class="chip" style="background:#E1F1EE"></span>
@@ -602,7 +602,7 @@
       </div>
       <div class="token">
         <span class="token-name">--page</span>
-        <span class="token-val"><i class="mini" style="background:#F6FAF8"></i>#F6FAF8</span>
+        <span class="token-val"><i class="mini" style="background:#FFFFFF"></i>#FFFFFF</span>
         <span class="token-val"><i class="mini" style="background:#0C1A1F"></i>#0C1A1F</span>
         <span class="token-use">Page and header surface</span>
       </div>
@@ -628,7 +628,7 @@
         <span class="token-name">--teal</span>
         <span class="token-val"><i class="mini" style="background:#3DA4A4"></i>#3DA4A4</span>
         <span class="token-val"><i class="mini" style="background:#3DA4A4"></i>#3DA4A4</span>
-        <span class="token-use">Spine, shelf rule, borders and underlines</span>
+        <span class="token-use">Shelf rule, borders and underlines</span>
       </div>
       <div class="token">
         <span class="token-name">--teal-deep</span>
@@ -886,7 +886,7 @@ python3 -m http.server 8000 -d public</code></pre>
               <li class="tab"><label for="tab-demo-1">Light</label></li>
               <li class="tab"><label for="tab-demo-2">Dark</label></li>
             </ul>
-            <div class="tab-content"><p class="sample-text">Paper, night ink, teal and amber.</p></div>
+            <div class="tab-content"><p class="sample-text">White, night ink, teal and amber.</p></div>
             <div class="tab-content"><p class="sample-text">Night ink, slate, mint and amber.</p></div>
           </form>
         </div>
@@ -947,7 +947,7 @@ python3 -m http.server 8000 -d public</code></pre>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </span>
         <span class="theme-state-name">Light</span>
-        <span class="theme-state-use">Pinned to paper. Ignores changes to the operating system.</span>
+        <span class="theme-state-use">Pinned to the white sheet. Ignores changes to the operating system.</span>
       </div>
       <div class="theme-state">
         <span class="theme-icon">
@@ -969,7 +969,7 @@ python3 -m http.server 8000 -d public</code></pre>
   <section class="ds-section" id="accessibility">
     <h2>Accessibility</h2>
     <ul>
-      <li><strong>Contrast.</strong> Ink on page is 16.9:1 in light mode and 15.6:1 in dark; muted
+      <li><strong>Contrast.</strong> Ink on page is 17.8:1 in light mode and 15.6:1 in dark; muted
         metadata stays at 5.5:1 or better. Teal and amber are reserved for rules, bars and marks;
         hover and accent text use teal-deep.</li>
       <li><strong>Focus.</strong> Links, buttons and fields take a 2px teal-deep outline, offset 3px,
