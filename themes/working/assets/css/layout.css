@@ -20,18 +20,6 @@ hr {
   margin: 0 auto;
 }
 
-/* Page spine — the same binding as the landing sheet, carried onto every page */
-.spine {
-  position: fixed;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 9px;
-  background: var(--teal);
-  z-index: 2;
-  pointer-events: none;
-}
-
 /* Shelf rule — one firm line with the amber catalogue tab */
 .shelf {
   position: relative;
@@ -341,12 +329,6 @@ select:focus-visible {
   outline-offset: 3px;
 }
 
-@media only screen and (max-width: 960px) {
-  .spine {
-    width: 5px;
-  }
-}
-
 /* Header stacks below the width where brand, nav and toggle fit on one line */
 @media only screen and (max-width: 767px) {
   .header {
@@ -398,10 +380,6 @@ select:focus-visible {
 }
 
 @media only screen and (max-width: 600px) {
-  .spine {
-    display: none;
-  }
-
   .footer {
     flex-direction: column;
     gap: 0.75rem;

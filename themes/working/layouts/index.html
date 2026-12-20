@@ -76,16 +76,6 @@ body .social:link, body .social:visited, body .social:active { color: var(--ink)
       pointer-events: none;
     }
 
-    .spine {
-      position: fixed;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 9px;
-      background: var(--teal);
-      z-index: 2;
-    }
-
     .page {
       position: relative;
       z-index: 1;
@@ -354,7 +344,6 @@ body .social:link, body .social:visited, body .social:active { color: var(--ink)
 
     /* Tablet and mobile: one column, stacked cover above the ledger */
     @media (max-width: 960px) {
-      .spine { width: 5px; }
       .page { padding: 20px clamp(22px, 5vw, 44px) 34px; }
       .running-head { font-size: 11.5px; }
       .theme-toggle { width: 44px; height: 44px; margin: -6px -10px -6px 0; }
@@ -430,10 +419,6 @@ body .social:link, body .social:visited, body .social:active { color: var(--ink)
       .social svg { width: 17px; height: 17px; }
     }
 
-    @media (max-width: 600px) {
-      .spine { display: none; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .entry::after, .entry::before, .entry-title,
       .social, .social::after, .theme-toggle { transition: none; }
@@ -441,7 +426,6 @@ body .social:link, body .social:visited, body .social:active { color: var(--ink)
 </style>
 
   <canvas id="binary-field" aria-hidden="true"></canvas>
-  <span class="spine" aria-hidden="true"></span>
 
   <main class="page">
     <header class="running-head">
