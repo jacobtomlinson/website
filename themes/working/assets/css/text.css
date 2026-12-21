@@ -104,11 +104,17 @@ ul {
 
 .attributes small a {
   color: var(--muted);
-  box-shadow: none;
 }
 
 .attributes small a:hover {
   color: var(--teal-deep);
+}
+
+.attributes small a:has(i) {
+  box-shadow: none;
+}
+
+.attributes small a:has(i):hover {
   box-shadow: none;
 }
 
