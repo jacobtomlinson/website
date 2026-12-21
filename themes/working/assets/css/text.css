@@ -102,12 +102,12 @@ ul {
   font-weight: 400;
 }
 
-.attributes small a:has(i) {
+.attributes small a {
   color: var(--muted);
   box-shadow: none;
 }
 
-.attributes small a:has(i):hover {
+.attributes small a:hover {
   color: var(--teal-deep);
   box-shadow: none;
 }
