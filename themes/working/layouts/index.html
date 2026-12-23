@@ -21,7 +21,7 @@ body .social:link, body .social:visited, body .social:active { color: var(--ink)
 
     :root {
       /* Night Field — light mode */
-      --page: #F6FAF8;
+      --page: #FFFFFF;
       --ink: #0C1A1F;
       --ink-soft: #3D4F55;
       --muted: #56696F;
@@ -74,16 +74,6 @@ body .social:link, body .social:visited, body .social:active { color: var(--ink)
       z-index: 0;
       display: block;
       pointer-events: none;
-    }
-
-    .spine {
-      position: fixed;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 9px;
-      background: var(--teal);
-      z-index: 2;
     }
 
     .page {
@@ -354,7 +344,6 @@ body .social:link, body .social:visited, body .social:active { color: var(--ink)
 
     /* Tablet and mobile: one column, stacked cover above the ledger */
     @media (max-width: 960px) {
-      .spine { width: 5px; }
       .page { padding: 20px clamp(22px, 5vw, 44px) 34px; }
       .running-head { font-size: 11.5px; }
       .theme-toggle { width: 44px; height: 44px; margin: -6px -10px -6px 0; }
@@ -437,17 +426,12 @@ body .social:link, body .social:visited, body .social:active { color: var(--ink)
 </style>
 
   <canvas id="binary-field" aria-hidden="true"></canvas>
-  <span class="spine" aria-hidden="true"></span>
 
   <main class="page">
     <header class="running-head">
       <span>jacobtomlinson.dev</span>
       <span class="head-meta">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: System. Switch to light mode">
-          <svg class="icon-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        </button>
+        {{ partial "theme-toggle.html" . }}
       </span>
     </header>
 

@@ -21,7 +21,7 @@ figure {
 figure figcaption {
   width: 100%;
   text-align: center;
-  color: #666;
+  color: var(--muted);
   font-size: 0.6em;
-  font-weight: 300;
+  font-weight: 400;
 }
