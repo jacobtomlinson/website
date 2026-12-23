@@ -21,9 +21,9 @@ I write articles and give talks for a number of different reasons, often multipl
 
 Improving my own comprehension and demonstrating my experience requires me to write the content myself. If I just let AI write the content I get no benefit. This is the same reason why I [still take notes by hand](/posts/2026/why-taking-notes-still-matters/). This kind of content doesn't actually require anyone to read the finished post, it's just added benefit when people do.
 
-For content where the intended goal is for someone to read it I take this with responsibility. If I expect someone to take the time to read something I should take the time to write it.
+For content where the intended goal is for someone to read it I take this with responsibility. If I expect someone to take the time to read something I should take the time to write it. 
 
-All that being said producing content is very time consuming. I'm very interested in exploring how I can use AI to reduce friction in my writing process while still respecting my own editorial rules.
+All that being said producing content is very time consuming. I'm very interested in exploring how I can use AI to reduce friction in my writing process while still respecting my own editorial rules. 
 
 Places I've found AI accelerates my workflow while still retaining my voice:
 
@@ -31,6 +31,9 @@ Places I've found AI accelerates my workflow while still retaining my voice:
 - Dictating posts using a tool like [Whispr Flow](https://wisprflow.ai)
 - Adding links to related posts, companies and projects
 - Basic editing and cleanup
+- Creating diagrams and other assets to support my written content
+
+I will never use AI to produce content for this website from short prompts or from other people's content. 
 
 ## AI use in building the site
 
